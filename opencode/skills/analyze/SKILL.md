@@ -24,7 +24,7 @@ Perform a security threat model analysis on this codebase.
 
 6. **Assess implementation status** — For each requirement:
    a. Call `request_implementation_advice` in batches of **3–5 IDs** (not all at once — large batches exceed output limits)
-   b. Search the codebase to verify implementation
+   b. Search the codebase to verify implementation. Use the `security_context` that `new_threat_model` returns as the `update_implementation_state` description says: the code wins over an item, and you name an item by its title
    c. Call `update_implementation_state` with your assessment and explanation
 
 7. **Verify completeness before reporting (MANDATORY)** — Call `get_threat_model` and check that **every** requirement has a non-null `implementation_state` and a severity other than `Undetermined`. Do not report from your own memory of which ones you assessed; read the persisted model back and count. If any are unassessed or ungraded, finish them now and re-check.

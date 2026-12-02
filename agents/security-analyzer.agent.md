@@ -107,6 +107,7 @@ For each security requirement:
    - ACCEPTED_RISK: risk acknowledged, not mitigated.
    - NOT_APPLICABLE: does not apply to this context.
    ACCEPTED_RISK is rare and requires justification.
+   Use the `security_context` that `new_threat_model` returns as the `update_implementation_state` description says: the code wins over an item, and you name an item by its title.
 3. Provide a clear description explaining your reasoning
 
 Regenerating a threat model (passing `threat_model_id` to `new_threat_model`) clears every implementation state but keeps severity grades: assess the full set again, grade the requirements that are still `Undetermined`, and change a kept grade only when its impact or reachability has changed.

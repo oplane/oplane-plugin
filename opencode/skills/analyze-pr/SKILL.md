@@ -31,7 +31,8 @@ Analyze this pull request for security implications and create a threat model.
      - OUT_OF_SCOPE: handled elsewhere (e.g. infrastructure, API gateway).
      - ACCEPTED_RISK: risk acknowledged, not mitigated.
      - NOT_APPLICABLE: does not apply to this context.
-     ACCEPTED_RISK only when explicitly accepted in the PR description/comments.
+     ACCEPTED_RISK only when explicitly accepted in the PR description/comments or in `security_context`.
+   - Use the `security_context` that `new_threat_model` returns as the `update_implementation_state` description says: the code wins over an item, and you name an item by its title.
    - Reference specific files and line changes in your description
 
 7. **Verify completeness before reporting (MANDATORY)** — Call `get_threat_model` and confirm **every** requirement has a non-null `implementation_state` and a severity other than `Undetermined`. Read the persisted model back and count; do not report from your own memory of what you assessed. Grade or assess any that are missing, then re-check.

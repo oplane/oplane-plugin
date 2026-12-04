@@ -85,6 +85,11 @@ load `analyze-pr`. opencode discovers skills by their description and invokes th
 it can hand off to the `security-analyzer` subagent (or you can call it with
 `@security-analyzer`).
 
+## Updating
+
+The skills and the subagent are plain copies, so they never update on their own. To update,
+re-run the `curl` commands in steps 1 and 2.
+
 ## Recommended setup: CLAUDE.md / AGENTS.md
 
 The single highest-impact step is making threat modeling a standing instruction your agent

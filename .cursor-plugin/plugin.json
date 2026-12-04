@@ -1,7 +1,7 @@
 {
   "name": "oplane",
   "description": "AI-powered security analysis — threat modeling, implementation assessment, and PR security review",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "author": {
     "name": "Oplane",
     "email": "support@oplane.io"

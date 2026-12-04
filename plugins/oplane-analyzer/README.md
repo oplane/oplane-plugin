@@ -31,6 +31,15 @@ From inside Claude Code:
 /plugin install oplane@oplane-plugins
 ```
 
+Claude Code does not update this marketplace by default, so an installed plugin keeps its old skills. To update, run:
+
+```bash
+/plugin marketplace update oplane-plugins
+/reload-plugins
+```
+
+To keep the plugin up to date, turn on auto-update for the `oplane-plugins` marketplace in `/plugin`.
+
 ### Cursor
 
 Install from the [Cursor Marketplace](https://cursor.com/marketplace) (when available), or load via Cursor Settings > Plugins and add the repository URL.

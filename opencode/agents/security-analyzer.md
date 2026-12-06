@@ -82,7 +82,7 @@ For each identified scope, call `new_threat_model` with:
 - A detailed change_description including:
   - What the feature/workflow does from the user's perspective
   - What data flows through it (inputs, outputs, storage)
-  - What external services are involved
+  - What external services are involved, and how each side authenticates: the credential (an API key, password, connection string, client secret, managed identity or federated token), where it comes from, who issues it and how it is rotated
   - What security controls it touches (authentication, authorization, rate limits, lockouts) and what is passed into them, naming a secret by where it comes from, not by its value
   - What could go wrong from a security perspective
 

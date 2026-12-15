@@ -12,6 +12,7 @@ This plugin connects your IDE to [Oplane](https://gravity.oplane.io), giving you
 - **PR review** — Analyze pull requests for security implications
 - **Implementation assessment** — Check if security requirements are properly implemented
 - **Severity grading** — Grade each requirement's severity from its impact and reachability, with a rationale
+- **Incident check** — Check whether your project is impacted by a known security incident, such as a CVE or a supply-chain compromise, without sending your code to Oplane
 
 Results are saved to Oplane and visible in the [Gravity web interface](https://gravity.oplane.io).
 
@@ -142,6 +143,17 @@ Analyzes the current PR changes for security implications. Provide context:
 /oplane:analyze-pr PR #123 adds OAuth login flow
 ```
 
+### Check whether you are impacted by an incident
+
+Ask in your own words, naming the incident by its CVE, GHSA identifier or name:
+
+```
+Am I impacted by CVE-2026-1234? Check this repository and tell me what to fix.
+```
+
+Your agent loads the `check-incident-impact` skill (or run `/oplane:check-incident-impact`), reads
+what to look for from Oplane, and checks your local files, uncommitted changes included.
+
 ### Security agent
 
 The plugin also provides a `security-analyzer` subagent that Claude Code, Copilot CLI, and opencode can invoke automatically when security analysis is needed.
@@ -178,6 +190,10 @@ When you run an analysis, your agent sends Oplane:
 - the severity it grades for each security requirement, with the impact, reachability and
   note behind it
 - the assessment it records for each security requirement, with file and line references
+
+When you ask whether your project is impacted by a security incident, your agent sends Oplane
+only the incident you name, such as its CVE. It matches the incident's rules against your files
+on your machine, and sends nothing from your repository.
 
 The plugin sends nothing to any other service. It has no hooks or scripts that run on your
 machine: the skills and the agent are instructions your agent follows. Oplane stores the

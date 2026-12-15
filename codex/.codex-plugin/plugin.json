@@ -1,7 +1,7 @@
 {
   "name": "oplane",
   "description": "AI-powered security analysis — threat modeling, implementation assessment, and PR security review",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": {
     "name": "Oplane",
     "email": "support@oplane.io",
@@ -91,7 +91,7 @@
         "commerce_description": "Oplane does not sell products or process payments through this plugin."
       },
       "publication": {
-        "release_notes": "1.2.0: skills to threat-model a project or a pull request with Oplane, grade each security requirement's severity from its impact and reachability, assess the requirement against the code, and record the results in Oplane. Since 1.1.2, the skills grade every requirement's severity before they assess its implementation, because Oplane no longer sets a severity when it creates a requirement."
+        "release_notes": "1.3.0: adds the check-incident-impact skill, which checks whether the open project is impacted by a named security incident, such as a supply-chain compromise or a specific CVE or GHSA. It matches Oplane's rules for that incident against the local files and sends none of them to Oplane. The plugin's other skills threat-model a project or a pull request with Oplane, grade each security requirement's severity from its impact and reachability, assess the requirement against the code, and record the results in Oplane."
       }
     }
   }

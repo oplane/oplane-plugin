@@ -11,6 +11,7 @@ This plugin connects your agent to [Oplane](https://www.oplane.com), giving you:
 - **PR review**: analyze pull requests for security implications
 - **Implementation assessment**: check if security requirements are properly implemented
 - **Severity grading**: grade each requirement's severity from its impact and reachability, with a rationale
+- **Incident check**: check whether your project is impacted by a known security incident, such as a CVE or a supply-chain compromise, without sending your code to Oplane
 
 Results are saved to Oplane and visible in the [Gravity web interface](https://gravity.oplane.io).
 
@@ -44,8 +45,9 @@ A browser opens where you log in; tokens are issued and refreshed automatically.
 ## 4. Use it
 
 Ask Codex to run a security analysis (e.g. "analyze this project for security threats") and it
-loads the `analyze` skill; point it at a pull request for `analyze-pr`. Codex discovers skills by
-their description.
+loads the `analyze` skill; point it at a pull request for `analyze-pr`. Ask whether you are
+impacted by a security incident (e.g. "am I impacted by CVE-2026-1234?") for
+`check-incident-impact`. Codex discovers skills by their description.
 
 ## MCP server only (without the plugin)
 
@@ -93,6 +95,10 @@ When you run an analysis, your agent sends Oplane:
 - the severity it grades for each security requirement, with the impact, reachability and
   note behind it
 - the assessment it records for each security requirement, with file and line references
+
+When you ask whether your project is impacted by a security incident, your agent sends Oplane
+only the incident you name, such as its CVE. It matches the incident's rules against your files
+on your machine, and sends nothing from your repository.
 
 The plugin sends nothing to any other service. It has no hooks or scripts that run on your
 machine: the skills are instructions your agent follows. Oplane stores the

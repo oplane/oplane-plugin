@@ -12,6 +12,7 @@ This plugin connects your agent to [Oplane](https://www.oplane.com), giving you:
 - **PR review**: analyze pull requests for security implications
 - **Implementation assessment**: check if security requirements are properly implemented
 - **Severity grading**: grade each requirement's severity from its impact and reachability, with a rationale
+- **Incident check**: check whether your project is impacted by a known security incident, such as a CVE or a supply-chain compromise, without sending your code to Oplane
 
 Results are saved to Oplane and visible in the [Gravity web interface](https://gravity.oplane.io).
 
@@ -21,13 +22,17 @@ opencode reads skills from `~/.config/opencode/skills/<name>/SKILL.md`. Pull eac
 file directly into place:
 
 ```bash
-mkdir -p ~/.config/opencode/skills/analyze ~/.config/opencode/skills/analyze-pr
+mkdir -p ~/.config/opencode/skills/analyze ~/.config/opencode/skills/analyze-pr \
+  ~/.config/opencode/skills/check-incident-impact
 
 curl -fsSL -o ~/.config/opencode/skills/analyze/SKILL.md \
   https://raw.githubusercontent.com/oplane/oplane-plugin/main/opencode/skills/analyze/SKILL.md
 
 curl -fsSL -o ~/.config/opencode/skills/analyze-pr/SKILL.md \
   https://raw.githubusercontent.com/oplane/oplane-plugin/main/opencode/skills/analyze-pr/SKILL.md
+
+curl -fsSL -o ~/.config/opencode/skills/check-incident-impact/SKILL.md \
+  https://raw.githubusercontent.com/oplane/oplane-plugin/main/opencode/skills/check-incident-impact/SKILL.md
 ```
 
 To install per-project instead of globally, replace `~/.config/opencode/skills` with
@@ -80,7 +85,8 @@ See the opencode MCP docs for details: https://opencode.ai/docs/mcp-servers/
 
 Ask opencode to run a security analysis (e.g. "analyze this project for security threats")
 and it will load the `analyze` skill. For a pull request, point it at the PR and it will
-load `analyze-pr`. opencode discovers skills by their description and invokes them via its
+load `analyze-pr`. Ask whether you are impacted by a security incident (e.g. "am I impacted by
+CVE-2026-1234?") and it will load `check-incident-impact`. opencode discovers skills by their description and invokes them via its
 `skill` tool — there are no slash commands to remember. For a deeper, self-directed review
 it can hand off to the `security-analyzer` subagent (or you can call it with
 `@security-analyzer`).
@@ -122,6 +128,10 @@ When you run an analysis, your agent sends Oplane:
 - the severity it grades for each security requirement, with the impact, reachability and
   note behind it
 - the assessment it records for each security requirement, with file and line references
+
+When you ask whether your project is impacted by a security incident, your agent sends Oplane
+only the incident you name, such as its CVE. It matches the incident's rules against your files
+on your machine, and sends nothing from your repository.
 
 The plugin sends nothing to any other service. It has no hooks or scripts that run on your
 machine: the skills and the agent are instructions your agent follows. Oplane stores the

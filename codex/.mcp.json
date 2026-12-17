@@ -2,7 +2,7 @@
   "mcpServers": {
     "oplane": {
       "type": "streamable-http",
-      "url": "https://gravity.oplane.io/mcp/",
+      "url": "https://mcp.oplane.com/",
       "extensions": {
         "com.openai": {
           "auth": {

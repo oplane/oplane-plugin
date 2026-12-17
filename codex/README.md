@@ -54,7 +54,7 @@ impacted by a security incident (e.g. "am I impacted by CVE-2026-1234?") for
 If you only want the Oplane tools without the bundled skills:
 
 ```bash
-codex mcp add oplane --url https://gravity.oplane.io/mcp/
+codex mcp add oplane --url https://mcp.oplane.com/
 ```
 
 Codex detects that Oplane uses OAuth and opens a browser to sign in when you add the server — no
@@ -86,7 +86,7 @@ full list, see the [MCP tool reference](https://www.oplane.com/docs/reference/mc
 
 ## What the plugin sends
 
-The plugin connects your agent to Oplane's MCP server at `https://gravity.oplane.io/mcp/`.
+The plugin connects your agent to Oplane's MCP server at `https://mcp.oplane.com/`.
 When you run an analysis, your agent sends Oplane:
 
 - titles and descriptions of the code or change it is threat modeling, which can include

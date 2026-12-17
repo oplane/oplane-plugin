@@ -83,7 +83,7 @@ If you prefer using a Personal Access Token:
 ```bash
 claude mcp add --transport http \
   --header "Authorization: Bearer YOUR_PAT_TOKEN" \
-  oplane https://gravity.oplane.io/mcp/
+  oplane https://mcp.oplane.com/
 ```
 
 ### Application keys (automation & CI)
@@ -109,7 +109,7 @@ Use the token exactly like a PAT:
 ```bash
 claude mcp add --transport http \
   --header "Authorization: Bearer oak_v1_..." \
-  oplane https://gravity.oplane.io/mcp/
+  oplane https://mcp.oplane.com/
 ```
 
 The same key also authenticates the `/api/v1/*` REST API (send it in the `X-API-Key`
@@ -181,7 +181,7 @@ full list, see the [MCP tool reference](https://www.oplane.com/docs/reference/mc
 
 ## What the plugin sends
 
-The plugin connects your agent to Oplane's MCP server at `https://gravity.oplane.io/mcp/`.
+The plugin connects your agent to Oplane's MCP server at `https://mcp.oplane.com/`.
 When you run an analysis, your agent sends Oplane:
 
 - titles and descriptions of the code or change it is threat modeling, which can include

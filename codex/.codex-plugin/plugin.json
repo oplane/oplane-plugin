@@ -1,7 +1,7 @@
 {
   "name": "oplane",
   "description": "AI-powered security analysis — threat modeling, implementation assessment, and PR security review",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "author": {
     "name": "Oplane",
     "email": "support@oplane.io",
@@ -14,9 +14,9 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Oplane Security",
+    "displayName": "Oplane",
     "shortDescription": "Threat modeling for your code",
-    "longDescription": "Oplane threat-models the code you are working on. Ask Codex to analyze a project or a pull request and the plugin creates a threat model in Oplane, lists the security requirements for the change, and checks each one against your actual code, recording whether it is implemented. Results are saved to your Oplane account and shown in the Oplane web app, where your team can review them.\n\nIt is for developers and security engineers who want security review while they code, before a change is merged. You need an Oplane account; the plugin signs in with OAuth. The plugin sends the change descriptions and code context it needs to Oplane (gravity.oplane.io), and it can only see threat models in the Oplane workspaces your account can access.",
+    "longDescription": "Oplane threat-models the code you are working on. Ask Codex to analyze a project or a pull request and the plugin creates a threat model in Oplane, lists the security requirements for the change, and checks each one against your actual code, recording whether it is implemented. Results are saved to your Oplane account and shown in the Oplane web app, where your team can review them.\n\nIt is for developers and security engineers who want security review while they code, before a change is merged. You need an Oplane account; the plugin signs in with OAuth. The plugin sends the change descriptions and code context it needs to Oplane (mcp.oplane.com), and it can only see threat models in the Oplane workspaces your account can access.",
     "developerName": "Oplane",
     "category": "Developer Tools",
     "capabilities": [
@@ -91,7 +91,7 @@
         "commerce_description": "Oplane does not sell products or process payments through this plugin."
       },
       "publication": {
-        "release_notes": "1.3.0: adds the check-incident-impact skill, which checks whether the open project is impacted by a named security incident, such as a supply-chain compromise or a specific CVE or GHSA. It matches Oplane's rules for that incident against the local files and sends none of them to Oplane. The plugin's other skills threat-model a project or a pull request with Oplane, grade each security requirement's severity from its impact and reachability, assess the requirement against the code, and record the results in Oplane."
+        "release_notes": "1.3.1: the plugin connects to Oplane's new MCP endpoint, https://mcp.oplane.com/, and is listed as Oplane. Sign-in still goes through gravity.oplane.io. The skills are unchanged: they threat-model a project or a pull request with Oplane, grade each security requirement's severity from its impact and reachability, assess the requirement against the code, record the results in Oplane, and check whether the project is impacted by a named security incident."
       }
     }
   }

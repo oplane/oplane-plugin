@@ -3,7 +3,7 @@
   "mcp": {
     "oplane": {
       "type": "remote",
-      "url": "https://gravity.oplane.io/mcp/",
+      "url": "https://mcp.oplane.com/",
       "enabled": true
     }
   }
